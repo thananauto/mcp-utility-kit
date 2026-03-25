@@ -1,6 +1,14 @@
 # MCP Utility Kit
 
+[![PyPI version](https://badge.fury.io/py/mcp-utility-kit.svg)](https://pypi.org/project/mcp-utility-kit/)
+[![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 An MCP (Model Context Protocol) server built with FastMCP that provides three useful daily utility tools:
+
+**📦 [PyPI Package](https://pypi.org/project/mcp-utility-kit/)** | **📂 [GitHub Repository](https://github.com/thananauto/mcp-utility-kit)** | **🐛 [Issues](https://github.com/thananauto/mcp-utility-kit/issues)**
+
+## Tools Provided
 
 1. **Random Joke** - Get a random joke of the day
 2. **Weather Data** - Get current weather using latitude and longitude
@@ -12,32 +20,72 @@ An MCP (Model Context Protocol) server built with FastMCP that provides three us
 - 🌤️ Real-time weather data from Open-Meteo
 - 👤 Name-based age prediction from Agify
 - 🚀 Fast and lightweight MCP server
-- 📦 Installable via PyPI or local development
+- 📦 Published on PyPI - ready to use
+- ⚡ No installation needed with `uvx`
 
-## Installation
+## Quick Start
+
+No installation or cloning required! Just add to your MCP configuration and start using.
 
 ### Prerequisites
 
-- Python 3.13 or higher
-- [uv](https://docs.astral.sh/uv/) package manager (recommended)
+- [uv](https://docs.astral.sh/uv/) package manager
 
-### Option 1: Install from PyPI (After Publishing)
+Install uv:
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+## Installation & Setup
+
+### Option 1: Direct Use with uvx (Recommended)
+
+Use directly without installation:
+
+Add this configuration to your MCP settings file:
+
+**VSCode**: `~/Library/Application Support/Code/User/mcp.json` (Mac) or `%APPDATA%\Code\User\mcp.json` (Windows)
+
+**Claude Desktop**: `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac)
+
+```json
+{
+  "mcpServers": {
+    "daily-utils": {
+      "command": "uvx",
+      "args": ["mcp-utility-kit"],
+      "type": "stdio"
+    }
+  }
+}
+```
+
+Then reload your MCP client:
+- **VSCode**: Press `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows) → "Developer: Reload Window"
+- **Claude Desktop**: Restart the application
+
+That's it! The server will automatically download and run.
+
+### Option 2: Install via pip
+
+If you prefer traditional installation:
 
 ```bash
 pip install mcp-utility-kit
 ```
 
-Or use directly with `uvx` (no installation needed):
-
+Then run directly:
 ```bash
-uvx mcp-utility-kit
+python -m mcp_utility_kit
 ```
 
-### Option 2: Local Development Setup
+### Option 3: Local Development Setup
+
+For contributing or modifying the code:
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/thananauto/mcp-utility-kit.git
 cd mcp-utility-kit
 ```
 
@@ -46,16 +94,7 @@ cd mcp-utility-kit
 uv sync
 ```
 
-## MCP Client Configuration
-
-### For Local Development
-
-Add to your MCP configuration file:
-
-**VSCode**: `~/Library/Application Support/Code/User/mcp.json` (Mac) or `%APPDATA%\Code\User\mcp.json` (Windows)
-
-**Claude Desktop**: `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac)
-
+3. Use local configuration in `mcp.json`:
 ```json
 {
   "mcpServers": {
@@ -75,53 +114,42 @@ Add to your MCP configuration file:
 }
 ```
 
-**Note**: Replace `/full/path/to/mcp-utility-kit` with the actual path where you cloned this repository.
-
-### After Publishing to PyPI
-
-Once published, your team can use the simpler configuration:
-
-```json
-{
-  "mcpServers": {
-    "daily-utils": {
-      "command": "uvx",
-      "args": ["mcp-utility-kit"],
-      "type": "stdio"
-    }
-  }
-}
-```
-
-### Reload Your MCP Client
-
-- **VSCode**: Press `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows) → "Developer: Reload Window"
-- **Claude Desktop**: Restart the application
+Replace `/full/path/to/mcp-utility-kit` with your local clone path
 
 ## Usage
 
-### Running Locally in Terminal
+Once configured in your MCP client, you can use these tools through your AI assistant:
+
+- **"Tell me a joke"** - Gets a random joke
+- **"What's the weather in New York?"** (provide latitude: 40.7128, longitude: -74.0060)
+- **"Predict the age for the name Michael"**
+
+### Running Standalone in Terminal
 
 ```bash
-# From the project directory
-cd /path/to/mcp-utility-kit
+# Run directly with uvx (no install needed)
+uvx mcp-utility-kit
 
-# Run with uv
-uv run python -m mcp_utility_kit
-
-# Or directly with Python
+# Or if installed via pip
 python -m mcp_utility_kit
+
+# From local development
+uv run python -m mcp_utility_kit
 ```
 
 ### Testing with MCP Inspector
 
-The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) provides a web UI for testing your MCP server:
+The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) provides a web UI for testing:
 
 ```bash
-npx @modelcontextprotocol/inspector uv run --directory /path/to/mcp-utility-kit python -m mcp_utility_kit
+# Test published version
+npx @modelcontextprotocol/inspector uvx mcp-utility-kit
+
+# Test local version
+npx @modelcontextprotocol/inspector uv run python -m mcp_utility_kit
 ```
 
-This opens a browser interface where you can test all the tools interactively.
+This opens a browser interface where you can test all tools interactively.
 
 ### Available Tools
 
@@ -174,60 +202,56 @@ This server integrates with the following free APIs:
 - [Open-Meteo Weather API](https://open-meteo.com/) - Weather data (no API key required)
 - [Agify Age Prediction API](https://agify.io/) - Name-based age prediction
 
-## Publishing to PyPI
+## Updating the Package
 
-To publish this package to PyPI for easy team distribution:
+This package is published on PyPI at: https://pypi.org/project/mcp-utility-kit/
 
-### 1. Prepare for Publishing
+### Publishing Updates
 
-Update the package information in [pyproject.toml](pyproject.toml):
-- Update `authors` with your information
-- Update `project.urls` with your repository URLs
-- Increment the `version` number for updates
+To publish a new version:
 
-### 2. Build the Package
+1. **Update version** in [pyproject.toml](pyproject.toml):
+```toml
+version = "0.2.0"  # Increment version number
+```
 
+2. **Build the package**:
 ```bash
 uv build
 ```
 
-This creates distribution files in the `dist/` directory.
-
-### 3. Publish to PyPI
-
-Install publishing tools:
+3. **Install publishing tools** (if not already installed):
 ```bash
-pip install twine
+uv pip install twine
 ```
 
-Upload to PyPI (requires PyPI account and credentials):
+4. **Upload to PyPI**:
 ```bash
-twine upload dist/*
+uv run twine upload -u __token__ -p YOUR_PYPI_TOKEN dist/*
 ```
 
-Or upload to Test PyPI first:
+Get your PyPI token from: https://pypi.org/manage/account/token/
+
+### Test Before Publishing
+
+Test on Test PyPI first (optional):
 ```bash
-twine upload --repository testpypi dist/*
-```
-
-### 4. Verify Installation
-
-After publishing, test the installation:
-```bash
-pip install mcp-utility-kit
-
-# Or use directly
-uvx mcp-utility-kit
+uv run twine upload --repository testpypi -u __token__ -p YOUR_TEST_TOKEN dist/*
 ```
 
 ## Sharing with Team Members
 
-### Option 1: Via PyPI (Recommended)
+Team members can use this server immediately with no installation:
 
-Once published to PyPI, team members can use it immediately:
+### 1. Install uv (if needed)
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
-1. **No clone needed** - `uvx` will automatically download and run it
-2. **Simple configuration** - Add to `mcp.json`:
+### 2. Add MCP Configuration
+
+Add to `mcp.json` (VSCode) or `claude_desktop_config.json` (Claude Desktop):
+
 ```json
 {
   "mcpServers": {
@@ -239,26 +263,13 @@ Once published to PyPI, team members can use it immediately:
   }
 }
 ```
-3. **Reload MCP client** - Done!
 
-### Option 2: Via Git Repository
+### 3. Reload MCP Client
 
-For development or before PyPI publishing:
+That's it! No cloning, no manual installation needed.
 
-1. **Share the repository**:
-   - Push to GitHub, GitLab, or your internal Git server
-   - Share the repository URL
-
-2. **Team members install**:
-```bash
-git clone <repository-url>
-cd mcp-utility-kit
-uv sync
-```
-
-3. **Configure MCP client** with local path (see configuration section above)
-
-4. **Reload MCP client**
+**Package Link**: https://pypi.org/project/mcp-utility-kit/
+**Repository**: https://github.com/thananauto/mcp-utility-kit
 
 ## Project Structure
 
@@ -310,22 +321,45 @@ async def your_new_tool(param: str) -> str:
 
 ### Server Won't Start
 
-- Verify Python 3.13+ is installed: `python --version`
-- Check configuration path in `mcp.json` is correct
-- Ensure `uv` is installed: `uv --version`
-- Try running directly: `uv run python -m mcp_utility_kit`
+1. **Check uv is installed**:
+   ```bash
+   uv --version
+   ```
+   If not installed: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+
+2. **Test the server directly**:
+   ```bash
+   uvx mcp-utility-kit
+   ```
+
+3. **Check MCP configuration**: Ensure `mcp.json` has the correct format (see Installation section)
+
+4. **View logs**: In VS Code, open Output panel (View → Output) and select "MCP" from dropdown
 
 ### Tools Not Appearing
 
-- Reload your MCP client
-- Check server logs in VS Code Output panel (MCP section)
-- Verify the server started successfully
+- **Reload MCP client**: In VS Code, press `Cmd+Shift+P` → "Developer: Reload Window"
+- **Check server status**: Look for "daily-utils" in the MCP Output logs
+- **Verify configuration**: Double-check the JSON syntax in your `mcp.json`
+
+### Package Version Issues
+
+To force update to the latest version:
+```bash
+uvx --refresh mcp-utility-kit
+```
 
 ### API Errors
 
-- Check your internet connection
-- Verify the APIs are accessible (no regional restrictions)
-- Check API response in terminal by running server directly
+- **Check internet connection**: All three APIs require internet access
+- **Rate limits**: Free tier APIs may have rate limits
+- **Regional restrictions**: Verify APIs are accessible from your location
+
+### Getting Help
+
+- **Check logs**: VS Code Output panel → MCP section shows detailed error messages
+- **GitHub Issues**: https://github.com/thananauto/mcp-utility-kit/issues
+- **MCP Documentation**: https://modelcontextprotocol.io/
 
 ## License
 
