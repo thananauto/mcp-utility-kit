@@ -6,8 +6,6 @@
 
 An MCP (Model Context Protocol) server built with FastMCP that provides three useful daily utility tools:
 
-**📦 [PyPI Package](https://pypi.org/project/mcp-utility-kit/)** | **📂 [GitHub Repository](https://github.com/thananauto/mcp-utility-kit)** | **🐛 [Issues](https://github.com/thananauto/mcp-utility-kit/issues)**
-
 ## Tools Provided
 
 1. **Random Joke** - Get a random joke of the day
